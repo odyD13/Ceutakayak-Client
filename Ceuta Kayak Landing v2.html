@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ceuta Kayak — Descubre Ceuta a través de su litoral</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ocean: #0077B6;
+    --ocean-deep: #023E5C;
+    --ocean-darker: #012336;
+    --turquoise: #00B4D8;
+    --turquoise-light: #90E0EF;
+    --foam: #CAF0F8;
+    --white: #FFFFFF;
+    --sand: #F4F1DE;
+    --sand-warm: #EDE6CB;
+    --coral: #FF6B35;
+    --sun: #FFB703;
+    --ink: #0A1A24;
+    --ink-soft: #2C3E50;
+    --line: rgba(2, 62, 92, 0.12);
+    --whatsapp: #25D366;
+    --bg-soft: #F2F8FB;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Poppins', system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--white);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+  /* ============ NAV ============ */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 16px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: all .3s ease;
+  }
+  .nav.scrolled {
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 1px 0 rgba(2, 62, 92, 0.08);
+    padding: 12px 24px;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 800; font-size: 19px; color: var(--white);
+    letter-spacing: -0.02em;
+    transition: color .3s ease;
+  }
+  .nav.scrolled .logo { color: var(--ocean-deep); }
+  .logo-mark {
+    width: 38px; height: 38px;
+    background: linear-gradient(135deg, var(--turquoise), var(--ocean));
+    border-radius: 12px;
+    display: grid; place-items: center;
+    color: white;
+    box-shadow: 0 6px 16px rgba(0, 119, 182, 0.45);
+  }
+  .logo-mark svg { width: 22px; height: 22px; }
+  .nav-links {
+    display: none;
+    gap: 32px;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.92);
+  }
+  .nav.scrolled .nav-links { color: var(--ink-soft); }
+  .nav-links a { transition: color .2s; }
+  .nav-links a:hover { color: var(--turquoise); }
+  .nav-cta {
+    padding: 10px 18px;
+    background: var(--sun);
+    color: var(--ocean-darker);
+    border-radius: 999px;
+    font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; gap: 6px;
+    transition: transform .2s ease, box-shadow .2s ease;
+    box-shadow: 0 6px 16px rgba(255, 183, 3, 0.4);
+  }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(255, 183, 3, 0.55); }
+  @media (min-width: 900px) {
+    .nav { padding: 20px 56px; }
+    .nav-links { display: flex; }
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 120px 24px 80px;
+    color: white;
+    overflow: hidden;
+    display: flex; align-items: center;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(180deg, rgba(1, 35, 54, 0.45) 0%, rgba(1, 35, 54, 0.25) 35%, rgba(2, 62, 92, 0.7) 100%),
+      url("./hero-ceuta-kayak.png");
+    background-size: cover;
+    background-position: center;
+    z-index: 0;
+  }
+  /* Animated wave layers */
+  .wave-layer {
+    position: absolute;
+    left: 0; right: 0;
+    height: 120px;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .wave-layer svg { width: 200%; height: 100%; }
+  .wave-1 { bottom: 0; opacity: 0.5; animation: waveSlide 22s linear infinite; }
+  .wave-2 { bottom: 30px; opacity: 0.35; animation: waveSlide 30s linear infinite reverse; }
+  .wave-3 { bottom: 60px; opacity: 0.2; animation: waveSlide 40s linear infinite; }
+  @keyframes waveSlide {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  /* Floating particles - bubbles */
+  .bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.6), rgba(202,240,248,0.1));
+    opacity: 0.5;
+    animation: bubbleRise 12s linear infinite;
+    z-index: 1;
+  }
+  @keyframes bubbleRise {
+    0% { transform: translateY(0) translateX(0); opacity: 0; }
+    10% { opacity: 0.6; }
+    100% { transform: translateY(-100vh) translateX(20px); opacity: 0; }
+  }
+  /* Compass element */
+  .hero-compass {
+    position: absolute;
+    top: 18%; right: -50px;
+    width: 280px; height: 280px;
+    z-index: 1;
+    opacity: 0.12;
+    animation: rotate 80s linear infinite;
+  }
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @media (max-width: 900px) { .hero-compass { display: none; } }
+
+  .hero-grain {
+    position: absolute; inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.4;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.18 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 3;
+    max-width: 1240px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    margin-bottom: 28px;
+  }
+  .hero-eyebrow .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
+    70% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+  }
+  .hero h1 {
+    font-size: clamp(48px, 8.5vw, 104px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: 24px;
+    text-wrap: balance;
+  }
+  .hero h1 .accent {
+    background: linear-gradient(120deg, #FFB703 0%, #FF6B35 70%, #FFB703 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-style: italic;
+    font-weight: 800;
+  }
+  .hero h1 .wavy {
+    display: inline-block;
+    position: relative;
+  }
+  .hero h1 .wavy::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0;
+    bottom: -8px;
+    height: 12px;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 12'><path d='M0 6 Q 10 0, 20 6 T 40 6 T 60 6 T 80 6' stroke='%2390E0EF' stroke-width='3' fill='none' stroke-linecap='round'/></svg>") repeat-x;
+    background-size: 80px 12px;
+  }
+  .hero-sub {
+    font-size: clamp(15px, 1.8vw, 18px);
+    font-weight: 400;
+    max-width: 540px;
+    margin-bottom: 36px;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.6;
+  }
+  .hero-ctas {
+    display: flex; flex-direction: column; gap: 12px;
+    align-items: stretch;
+  }
+  @media (min-width: 480px) {
+    .hero-ctas { flex-direction: row; align-items: center; }
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 16px 26px;
+    border-radius: 999px;
+    font-weight: 600; font-size: 15px;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: var(--sun);
+    color: var(--ocean-darker);
+    box-shadow: 0 12px 28px rgba(255, 183, 3, 0.4);
+    font-weight: 700;
+  }
+  .btn-primary:hover { background: #FFA500; transform: translateY(-2px); box-shadow: 0 16px 36px rgba(255, 183, 3, 0.55); }
+  .btn-wa {
+    background: var(--whatsapp);
+    color: white;
+    box-shadow: 0 10px 28px rgba(37, 211, 102, 0.4);
+  }
+  .btn-wa:hover { background: #1fb855; transform: translateY(-2px); box-shadow: 0 14px 36px rgba(37, 211, 102, 0.55); }
+  .btn-ghost {
+    background: rgba(255,255,255,0.08);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(10px);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.18); transform: translateY(-2px); }
+
+  .hero-stats {
+    display: flex; gap: 28px;
+    margin-top: 56px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255,255,255,0.18);
+    flex-wrap: wrap;
+  }
+  .hero-stat .num {
+    font-size: clamp(28px, 3.5vw, 38px); font-weight: 700; letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .hero-stat .lbl {
+    font-size: 11px; opacity: 0.75; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-top: 8px;
+  }
+
+  /* ============ HERO BOOKING CARD ============ */
+  .booking-card {
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(20px);
+    border-radius: 28px;
+    padding: 28px 24px;
+    color: var(--ink);
+    box-shadow: 0 30px 60px -20px rgba(1, 35, 54, 0.6), 0 0 0 1px rgba(255,255,255,0.4);
+    position: relative;
+  }
+  .booking-card::before {
+    content: "";
+    position: absolute;
+    top: -12px; left: 24px;
+    width: 48px; height: 24px;
+    background: linear-gradient(135deg, var(--sun), var(--coral));
+    border-radius: 12px;
+    z-index: -1;
+    opacity: 0.4;
+    filter: blur(20px);
+  }
+  .booking-tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--bg-soft);
+    padding: 4px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+  }
+  .booking-tab {
+    flex: 1;
+    padding: 10px 8px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    text-align: center;
+    transition: all .2s;
+  }
+  .booking-tab.active {
+    background: white;
+    color: var(--ocean);
+    box-shadow: 0 2px 6px rgba(2, 62, 92, 0.08);
+  }
+  .booking-field {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+    display: flex; gap: 12px; align-items: center;
+  }
+  .booking-field:last-of-type { border-bottom: none; padding-bottom: 4px; }
+  .booking-icon {
+    width: 36px; height: 36px;
+    background: var(--bg-soft);
+    border-radius: 10px;
+    display: grid; place-items: center;
+    color: var(--ocean);
+    flex-shrink: 0;
+  }
+  .booking-icon svg { width: 18px; height: 18px; }
+  .booking-content { flex: 1; }
+  .booking-content .label {
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    color: var(--ink-soft);
+    opacity: 0.7;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .booking-content .value {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ocean-darker);
+  }
+  .booking-content .value .small { font-size: 12px; font-weight: 500; opacity: 0.7; margin-left: 6px; }
+  .booking-cta {
+    width: 100%;
+    margin-top: 16px;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, var(--coral) 0%, #E8541A 100%);
+    color: white;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 15px;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 10px 26px rgba(255, 107, 53, 0.4);
+  }
+  .booking-cta:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(255, 107, 53, 0.55); }
+
+  /* ============ SECTIONS BASE ============ */
+  section { padding: 90px 24px; }
+  @media (min-width: 768px) { section { padding: 120px 40px; } }
+  .container { max-width: 1240px; margin: 0 auto; }
+  .section-head {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 56px;
+  }
+  .section-head.left { text-align: left; margin-left: 0; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center; gap: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px; font-weight: 500;
+    color: var(--ocean);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 22px; height: 2px;
+    background: var(--turquoise);
+    border-radius: 2px;
+  }
+  .section-head.center .eyebrow { justify-content: center; }
+  .section-title {
+    font-size: clamp(34px, 5vw, 56px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--ocean-darker);
+    margin-bottom: 16px;
+    text-wrap: balance;
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--coral);
+    font-weight: 700;
+  }
+  .section-sub {
+    font-size: 16px; color: var(--ink-soft);
+    line-height: 1.6;
+    text-wrap: balance;
+  }
+
+  /* ============ DESTINOS / RUTAS POPULARES ============ */
+  .destinations { background: var(--bg-soft); position: relative; overflow: hidden; }
+  .destinations::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 80px;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 80' preserveAspectRatio='none'><path d='M0 80 C 200 20, 400 60, 600 30 S 1000 0, 1200 40 V 80 Z' fill='%23ffffff'/></svg>") center bottom / cover;
+    transform: rotate(180deg);
+  }
+  .dest-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  @media (min-width: 700px) {
+    .dest-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  }
+  .dest-card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    color: white;
+    transition: transform .35s ease;
+    cursor: pointer;
+    isolation: isolate;
+  }
+  .dest-card:hover { transform: translateY(-6px); }
+  .dest-bg {
+    position: absolute; inset: 0;
+    z-index: -2;
+    transition: transform .6s ease;
+  }
+  .dest-card:hover .dest-bg { transform: scale(1.08); }
+  .dest-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 30%, rgba(1, 35, 54, 0.85) 100%);
+    z-index: -1;
+  }
+  /* SVG illustrated backgrounds */
+  .dest-bg.murallas {
+    background:
+      linear-gradient(180deg, #1a4d6e 0%, #0a2d44 60%),
+      radial-gradient(circle at 50% 100%, #023E5C, #012336);
+  }
+  .dest-bg.murallas::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'><defs><linearGradient id='g1' x1='0' x2='0' y1='0' y2='1'><stop offset='0' stop-color='%23FFB703' stop-opacity='0.4'/><stop offset='1' stop-color='%23FFB703' stop-opacity='0'/></linearGradient></defs><circle cx='320' cy='90' r='40' fill='url(%23g1)'/><circle cx='320' cy='90' r='22' fill='%23FFD60A' opacity='0.8'/><path d='M0 350 L 60 320 L 60 280 L 90 270 L 90 250 L 130 240 L 130 290 L 170 285 L 170 250 L 210 245 L 210 295 L 250 290 L 250 260 L 290 255 L 290 305 L 330 300 L 330 280 L 400 275 L 400 500 L 0 500 Z' fill='%23012336' opacity='0.85'/><path d='M0 380 Q 100 370 200 380 T 400 385 L 400 500 L 0 500 Z' fill='%23023E5C'/><path d='M0 420 Q 100 410 200 425 T 400 420 L 400 500 L 0 500 Z' fill='%2300B4D8' opacity='0.6'/></svg>") center bottom / cover;
+  }
+  .dest-bg.foso {
+    background: linear-gradient(180deg, #FFB703 0%, #FF6B35 50%, #023E5C 100%);
+  }
+  .dest-bg.foso::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'><circle cx='200' cy='180' r='55' fill='%23FFD60A' opacity='0.95'/><circle cx='200' cy='180' r='75' fill='%23FFD60A' opacity='0.3'/><path d='M0 320 Q 100 300 200 315 T 400 320 L 400 500 L 0 500 Z' fill='%23012336' opacity='0.8'/><path d='M0 360 Q 100 345 200 360 T 400 360 L 400 500 L 0 500 Z' fill='%23023E5C'/><path d='M0 410 Q 100 395 200 410 T 400 410 L 400 500 L 0 500 Z' fill='%2300B4D8' opacity='0.7'/></svg>") center bottom / cover;
+  }
+  .dest-bg.estrecho {
+    background: linear-gradient(180deg, #00B4D8 0%, #0077B6 50%, #023E5C 100%);
+  }
+  .dest-bg.estrecho::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'><path d='M0 280 Q 80 250 150 270 Q 220 290 300 265 Q 360 250 400 270 L 400 320 Q 320 300 250 320 Q 180 340 100 320 Q 50 310 0 320 Z' fill='%23012336' opacity='0.7'/><path d='M0 340 Q 100 320 200 340 T 400 340 L 400 500 L 0 500 Z' fill='%23023E5C'/><path d='M0 380 Q 100 365 200 380 T 400 380 L 400 500 L 0 500 Z' fill='%230077B6' opacity='0.8'/><path d='M0 420 Q 100 410 200 425 T 400 420 L 400 500 L 0 500 Z' fill='%2390E0EF' opacity='0.7'/><path d='M180 285 L 220 285 L 215 275 L 185 275 Z M 200 270 L 200 285' stroke='%23FFFFFF' stroke-width='1.5' fill='%23FFFFFF' opacity='0.7'/></svg>") center bottom / cover;
+  }
+  .dest-content {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 24px;
+  }
+  .dest-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(8px);
+    padding: 5px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+  .dest-card h3 {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+  }
+  .dest-meta {
+    display: flex; gap: 12px;
+    font-size: 12px;
+    opacity: 0.85;
+    align-items: center;
+  }
+  .dest-meta span { display: inline-flex; align-items: center; gap: 4px; }
+
+  /* ============ TARIFAS - TABLA TRAVEL STYLE ============ */
+  .pricing { background: white; }
+  .price-tabs {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 8px;
+  }
+  @media (min-width: 900px) {
+    .price-tabs { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  }
+  .price-card {
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 32px 28px;
+    background: white;
+    position: relative;
+    transition: transform .3s, box-shadow .3s, border-color .3s;
+  }
+  .price-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 50px rgba(2, 62, 92, 0.12);
+    border-color: var(--turquoise-light);
+  }
+  .price-card.featured {
+    background: linear-gradient(160deg, #023E5C 0%, #012336 100%);
+    color: white;
+    border: none;
+    transform: scale(1.02);
+  }
+  @media (max-width: 900px) { .price-card.featured { transform: none; } }
+  .price-card.featured::after {
+    content: "Más popular";
+    position: absolute;
+    top: -12px; right: 24px;
+    background: var(--sun);
+    color: var(--ocean-darker);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.05em;
+    box-shadow: 0 6px 16px rgba(255, 183, 3, 0.4);
+  }
+  .price-card-head {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .price-card.featured .price-card-head { border-bottom-color: rgba(255,255,255,0.15); }
+  .price-icon {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, var(--turquoise-light), var(--turquoise));
+    border-radius: 14px;
+    display: grid; place-items: center;
+    flex-shrink: 0;
+    color: white;
+  }
+  .price-card.featured .price-icon {
+    background: linear-gradient(135deg, var(--sun), var(--coral));
+  }
+  .price-icon svg { width: 24px; height: 24px; }
+  .price-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ocean-darker);
+    letter-spacing: -0.01em;
+    margin-bottom: 2px;
+  }
+  .price-card.featured h3 { color: white; }
+  .price-card .price-card-sub {
+    font-size: 12px; color: var(--ink-soft); opacity: 0.75;
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .price-card.featured .price-card-sub { color: var(--turquoise-light); opacity: 1; }
+
+  .price-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+  }
+  .price-card.featured .price-row { border-bottom-color: rgba(255,255,255,0.08); }
+  .price-row:last-child { border-bottom: none; }
+  .price-row .name { font-weight: 500; }
+  .price-row .name em { font-style: normal; opacity: 0.55; font-size: 12px; margin-left: 4px; }
+  .price-row .price {
+    font-family: 'DM Mono', monospace;
+    font-weight: 600;
+    color: var(--ocean);
+  }
+  .price-card.featured .price-row .price { color: var(--sun); }
+  .price-row .price .lo { opacity: 0.5; font-weight: 400; margin-left: 4px; }
+
+  /* ============ ROUTES / Other issues ============ */
+  .routes { background: var(--bg-soft); }
+  .routes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  @media (min-width: 768px) { .routes-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
+  .route-card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    transition: transform .3s, box-shadow .3s;
+    cursor: pointer;
+  }
+  .route-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(2, 62, 92, 0.12);
+  }
+  .route-img {
+    aspect-ratio: 4/3;
+    position: relative;
+    overflow: hidden;
+  }
+  .route-img.r1 { background: linear-gradient(135deg, #00B4D8, #0077B6); }
+  .route-img.r2 { background: linear-gradient(135deg, #FFB703, #FF6B35); }
+  .route-img.r3 { background: linear-gradient(135deg, #023E5C, #1a4d6e); }
+  .route-img.r4 { background: linear-gradient(135deg, #90E0EF, #00B4D8); }
+
+  .route-img::after {
+    content: "";
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center bottom;
+  }
+  .route-img.r1::after { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'><circle cx='160' cy='40' r='18' fill='%23FFD60A' opacity='0.9'/><path d='M0 90 Q 50 80 100 90 T 200 90 L 200 150 L 0 150 Z' fill='%23023E5C' opacity='0.6'/><path d='M0 110 Q 50 100 100 110 T 200 110 L 200 150 L 0 150 Z' fill='%23012336' opacity='0.7'/><path d='M70 100 L 80 95 L 110 95 L 120 100 L 115 105 L 75 105 Z M 95 85 L 95 95' stroke='%23FFFFFF' fill='%23FFFFFF' opacity='0.8'/></svg>"); }
+  .route-img.r2::after { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'><circle cx='100' cy='60' r='25' fill='%23FFD60A'/><path d='M0 95 Q 50 85 100 95 T 200 95 L 200 150 L 0 150 Z' fill='%23023E5C' opacity='0.5'/><path d='M0 115 Q 50 110 100 115 T 200 115 L 200 150 L 0 150 Z' fill='%23012336' opacity='0.7'/></svg>"); }
+  .route-img.r3::after { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'><path d='M0 80 L 30 70 L 60 65 L 90 75 L 130 60 L 170 70 L 200 65 L 200 150 L 0 150 Z' fill='%23012336'/><circle cx='40' cy='30' r='2' fill='%23FFFFFF'/><circle cx='80' cy='25' r='1.5' fill='%23FFFFFF'/><circle cx='130' cy='35' r='2' fill='%23FFFFFF'/><circle cx='170' cy='20' r='1.5' fill='%23FFFFFF'/><path d='M0 110 Q 50 105 100 112 T 200 110 L 200 150 L 0 150 Z' fill='%23023E5C' opacity='0.8'/></svg>"); }
+  .route-img.r4::after { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'><path d='M70 70 L 90 60 L 120 60 L 130 70 L 125 80 L 75 80 Z' fill='%23FF6B35'/><path d='M95 50 L 95 65' stroke='%23FFFFFF' stroke-width='1' fill='none'/><path d='M0 100 Q 50 90 100 100 T 200 100 L 200 150 L 0 150 Z' fill='%23023E5C' opacity='0.6'/><path d='M0 120 Q 50 115 100 122 T 200 120 L 200 150 L 0 150 Z' fill='%23012336' opacity='0.7'/></svg>"); }
+
+  .route-body {
+    padding: 18px 18px 22px;
+  }
+  .route-card h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ocean-darker);
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+  .route-card p {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.45;
+  }
+  .route-meta {
+    display: flex; gap: 10px;
+    margin-top: 12px;
+    font-size: 11px;
+    color: var(--ocean);
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .route-meta span { display: inline-flex; align-items: center; gap: 4px; }
+
+  /* ============ TESTIMONIOS ============ */
+  .testimonials {
+    background: linear-gradient(135deg, #F4F1DE 0%, #EDE6CB 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .testimonials::before {
+    content: '"';
+    position: absolute;
+    top: 60px; left: 5%;
+    font-size: 280px;
+    font-family: Georgia, serif;
+    line-height: 1;
+    color: var(--ocean);
+    opacity: 0.06;
+    pointer-events: none;
+  }
+  .test-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  @media (min-width: 800px) { .test-grid { grid-template-columns: 1fr 1fr; gap: 28px; } }
+  .test-card {
+    background: white;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 14px 40px -10px rgba(2, 62, 92, 0.15);
+    position: relative;
+  }
+  .test-rating {
+    display: flex; gap: 2px;
+    margin-bottom: 14px;
+    color: var(--sun);
+    font-size: 16px;
+    letter-spacing: 1px;
+  }
+  .test-card p {
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink);
+    margin-bottom: 22px;
+  }
+  .test-card p::before { content: '"'; }
+  .test-card p::after { content: '"'; }
+  .test-author {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .test-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    color: white;
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .test-avatar.a1 { background: linear-gradient(135deg, var(--turquoise), var(--ocean)); }
+  .test-avatar.a2 { background: linear-gradient(135deg, var(--coral), #E8541A); }
+  .test-author .name {
+    font-weight: 600;
+    color: var(--ocean-darker);
+    font-size: 14px;
+    line-height: 1.2;
+  }
+  .test-author .role {
+    font-size: 12px; color: var(--ink-soft); opacity: 0.7;
+  }
+
+  /* ============ CAMP / Listo para hablar ============ */
+  .camp-cta {
+    background: white;
+    padding-top: 0;
+  }
+  .camp-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    align-items: center;
+    background: linear-gradient(135deg, #023E5C 0%, #012336 100%);
+    border-radius: 28px;
+    overflow: hidden;
+    position: relative;
+  }
+  @media (min-width: 900px) {
+    .camp-grid { grid-template-columns: 1fr 1fr; gap: 0; }
+  }
+  .camp-text {
+    padding: 40px 32px;
+    color: white;
+  }
+  @media (min-width: 900px) { .camp-text { padding: 56px 48px; } }
+  .camp-text .eyebrow { color: var(--sun); }
+  .camp-text .eyebrow::before { background: var(--sun); }
+  .camp-text h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    margin-bottom: 16px;
+    text-wrap: balance;
+  }
+  .camp-text p {
+    color: rgba(255,255,255,0.8);
+    font-size: 15px;
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+  .camp-tags {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 28px;
+  }
+  .camp-tags span {
+    font-size: 12px;
+    padding: 6px 12px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 999px;
+    font-weight: 500;
+  }
+  .camp-meta {
+    display: flex; gap: 28px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .camp-meta .item .k {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--turquoise-light);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .camp-meta .item .v {
+    font-size: 18px; font-weight: 700;
+    color: white;
+  }
+  .camp-visual {
+    position: relative;
+    min-height: 320px;
+    background:
+      linear-gradient(135deg, #00B4D8 0%, #0077B6 100%);
+    overflow: hidden;
+  }
+  @media (min-width: 900px) { .camp-visual { min-height: 100%; } }
+  .camp-visual::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><circle cx='320' cy='80' r='40' fill='%23FFD60A' opacity='0.95'/><circle cx='320' cy='80' r='60' fill='%23FFD60A' opacity='0.3'/><path d='M0 240 Q 100 220 200 240 T 400 240 L 400 400 L 0 400 Z' fill='%23023E5C' opacity='0.5'/><path d='M0 280 Q 100 265 200 280 T 400 280 L 400 400 L 0 400 Z' fill='%23012336' opacity='0.6'/><path d='M0 320 Q 100 305 200 325 T 400 320 L 400 400 L 0 400 Z' fill='%2390E0EF' opacity='0.7'/><g transform='translate(150 250)'><path d='M-30 10 L 30 10 L 25 -5 L -25 -5 Z' fill='%23FF6B35'/><path d='M0 -30 L 0 -5' stroke='%23FFFFFF' stroke-width='2'/><path d='M-15 -30 L 15 -30 L 0 -10 Z' fill='%23FFFFFF' opacity='0.9'/></g><g transform='translate(280 280)'><path d='M-25 8 L 25 8 L 20 -4 L -20 -4 Z' fill='%23FFB703'/><path d='M0 -25 L 0 -4' stroke='%23FFFFFF' stroke-width='2'/><path d='M-12 -25 L 12 -25 L 0 -8 Z' fill='%23FFFFFF' opacity='0.85'/></g></svg>") center / cover;
+  }
+
+  /* ============ FINAL CTA ============ */
+  .final {
+    background:
+      radial-gradient(ellipse at top right, rgba(0, 180, 216, 0.4), transparent 50%),
+      radial-gradient(ellipse at bottom left, rgba(255, 107, 53, 0.2), transparent 50%),
+      linear-gradient(160deg, #012336 0%, #0077B6 100%);
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .final-waves {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 80px;
+    z-index: 1;
+    opacity: 0.6;
+  }
+  .final-waves svg { width: 200%; height: 100%; animation: waveSlide 25s linear infinite; }
+  .final::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.12 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    mix-blend-mode: overlay;
+    opacity: 0.5;
+  }
+  .final .container { position: relative; z-index: 2; }
+  .final h2 {
+    font-size: clamp(40px, 7vw, 80px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin-bottom: 22px;
+    text-wrap: balance;
+  }
+  .final h2 em {
+    font-style: italic;
+    background: linear-gradient(120deg, #FFB703, #FF6B35);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .final p {
+    font-size: 17px;
+    opacity: 0.85;
+    max-width: 540px;
+    margin: 0 auto 36px;
+    line-height: 1.5;
+  }
+  .btn-big { padding: 22px 38px; font-size: 16px; }
+  .final-meta {
+    margin-top: 32px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    opacity: 0.7;
+    display: flex; justify-content: center; gap: 18px;
+    flex-wrap: wrap;
+  }
+  .final-meta .dot { opacity: 0.5; }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: #021521;
+    color: rgba(255,255,255,0.7);
+    padding: 64px 24px 32px;
+  }
+  @media (min-width: 768px) { footer { padding: 80px 40px 40px; } }
+  .footer-grid {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  @media (min-width: 768px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; gap: 56px; } }
+  .footer-brand {
+    font-size: 22px; font-weight: 800; color: white;
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 14px;
+  }
+  .footer-brand .logo-mark { width: 40px; height: 40px; }
+  .footer-tagline {
+    font-size: 14px; line-height: 1.55; max-width: 320px; margin-bottom: 18px;
+  }
+  .footer-socials { display: flex; gap: 10px; }
+  .footer-socials a {
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 10px;
+    display: grid; place-items: center;
+    color: white;
+    transition: background .2s, transform .2s;
+  }
+  .footer-socials a:hover { background: var(--turquoise); transform: translateY(-2px); }
+  .footer-socials svg { width: 16px; height: 16px; }
+  .footer-col h4 {
+    color: white;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; font-size: 14px; }
+  .footer-col a:hover { color: var(--turquoise); }
+  .footer-bottom {
+    max-width: 1240px;
+    margin: 24px auto 0;
+    display: flex; flex-direction: column; gap: 10px;
+    align-items: flex-start;
+    font-size: 12px;
+    opacity: 0.55;
+  }
+  @media (min-width: 768px) {
+    .footer-bottom { flex-direction: row; justify-content: space-between; align-items: center; }
+  }
+
+  /* Floating WhatsApp */
+  .float-wa {
+    position: fixed;
+    bottom: 22px; right: 22px;
+    z-index: 50;
+    width: 58px; height: 58px;
+    background: var(--whatsapp);
+    color: white;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    box-shadow: 0 14px 30px rgba(37, 211, 102, 0.5);
+    transition: transform .25s ease;
+  }
+  .float-wa:hover { transform: scale(1.08); }
+  .float-wa::before {
+    content: ""; position: absolute; inset: 0; border-radius: 50%;
+    border: 2px solid var(--whatsapp);
+    animation: ring 2s infinite;
+  }
+  @keyframes ring {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <a href="#" class="logo">
+    <span class="logo-mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 17 C 6 15, 8 19, 12 17 S 18 15, 22 17"/>
+        <path d="M5 12 L 12 4 L 19 12 L 12 14 Z" fill="currentColor" opacity="0.4"/>
+        <path d="M12 4 L 12 14"/>
+      </svg>
+    </span>
+    Ceuta Kayak
+  </a>
+  <div class="nav-links">
+    <a href="#rutas">Rutas</a>
+    <a href="#tarifas">Tarifas</a>
+    <a href="#campamento">Campamento</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <a class="nav-cta" href="https://wa.me/34676278086">
+    Reservar →
+  </a>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-bg"></div>
+
+  <!-- Compass illustration -->
+  <svg class="hero-compass" viewBox="0 0 200 200" fill="none" stroke="white" stroke-width="1">
+    <circle cx="100" cy="100" r="95"/>
+    <circle cx="100" cy="100" r="78"/>
+    <circle cx="100" cy="100" r="50"/>
+    <path d="M100 22 L 105 95 L 100 100 L 95 95 Z" fill="white"/>
+    <path d="M100 178 L 105 105 L 100 100 L 95 105 Z" fill="white" opacity="0.5"/>
+    <text x="100" y="18" text-anchor="middle" fill="white" font-size="10" font-family="DM Mono">N</text>
+    <text x="100" y="195" text-anchor="middle" fill="white" font-size="10" font-family="DM Mono">S</text>
+    <text x="190" y="103" text-anchor="middle" fill="white" font-size="10" font-family="DM Mono">E</text>
+    <text x="10" y="103" text-anchor="middle" fill="white" font-size="10" font-family="DM Mono">W</text>
+  </svg>
+
+  <!-- Bubbles -->
+  <span class="bubble" style="left: 10%; bottom: 10%; width: 12px; height: 12px; animation-delay: 0s;"></span>
+  <span class="bubble" style="left: 25%; bottom: 0%; width: 8px; height: 8px; animation-delay: 3s;"></span>
+  <span class="bubble" style="left: 40%; bottom: 20%; width: 16px; height: 16px; animation-delay: 6s;"></span>
+  <span class="bubble" style="left: 60%; bottom: 5%; width: 6px; height: 6px; animation-delay: 1s;"></span>
+  <span class="bubble" style="left: 80%; bottom: 15%; width: 10px; height: 10px; animation-delay: 4s;"></span>
+
+  <!-- Wave layers -->
+  <div class="wave-layer wave-3">
+    <svg viewBox="0 0 2400 120" preserveAspectRatio="none">
+      <path d="M0 60 Q 300 30 600 60 T 1200 60 T 1800 60 T 2400 60 L 2400 120 L 0 120 Z" fill="rgba(144,224,239,0.6)"/>
+    </svg>
+  </div>
+  <div class="wave-layer wave-2">
+    <svg viewBox="0 0 2400 120" preserveAspectRatio="none">
+      <path d="M0 60 Q 300 30 600 60 T 1200 60 T 1800 60 T 2400 60 L 2400 120 L 0 120 Z" fill="rgba(0,180,216,0.7)"/>
+    </svg>
+  </div>
+  <div class="wave-layer wave-1">
+    <svg viewBox="0 0 2400 120" preserveAspectRatio="none">
+      <path d="M0 60 Q 300 30 600 60 T 1200 60 T 1800 60 T 2400 60 L 2400 120 L 0 120 Z" fill="rgba(2,62,92,0.85)"/>
+    </svg>
+  </div>
+
+  <div class="hero-grain"></div>
+
+  <div class="hero-inner">
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        Hoy abierto · 12 plazas en el agua
+      </div>
+      <h1>
+        Navega <span class="accent">Ceuta</span><br/>
+        a golpe de <span class="wavy">remo</span>.
+      </h1>
+      <p class="hero-sub">
+        Kayak, paddel SUP y rutas guiadas en el único foso navegable de Europa. Salidas diarias desde Playa de la Ribera — abierto 365 días al año.
+      </p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#tarifas">
+          Ver tarifas
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#rutas">Explorar rutas</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num">365</div>
+          <div class="lbl">días al año</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">+10</div>
+          <div class="lbl">rutas guiadas</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">8€</div>
+          <div class="lbl">desde / hora</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">⭐ 4.9</div>
+          <div class="lbl">opiniones</div>
+        </div>
+      </div>
+  </div>
+</header>
+
+<!-- ============ DESTINOS / RUTAS ============ -->
+<section class="destinations" id="rutas">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Rutas Populares</span>
+      <h2 class="section-title">Tres formas de descubrir <em>Ceuta</em>.</h2>
+      <p class="section-sub">Patrimonio histórico, aguas del Estrecho y piscinas naturales — todo accesible desde Playa de la Ribera.</p>
+    </div>
+
+    <div class="dest-grid">
+      <a class="dest-card" href="#">
+        <div class="dest-bg murallas"></div>
+        <div class="dest-overlay"></div>
+        <div class="dest-content">
+          <span class="dest-tag">★ Destacada</span>
+          <h3>Foso de las Murallas Reales</h3>
+          <div class="dest-meta">
+            <span>🛶 1h 15min</span>
+            <span>·</span>
+            <span>Todos los niveles</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="dest-card" href="#">
+        <div class="dest-bg foso"></div>
+        <div class="dest-overlay"></div>
+        <div class="dest-content">
+          <span class="dest-tag">🌅 Atardecer</span>
+          <h3>Ruta Nocturna del Estrecho</h3>
+          <div class="dest-meta">
+            <span>⏱ 2h</span>
+            <span>·</span>
+            <span>Nivel medio</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="dest-card" href="#">
+        <div class="dest-bg estrecho"></div>
+        <div class="dest-overlay"></div>
+        <div class="dest-content">
+          <span class="dest-tag">🚣 Travesía</span>
+          <h3>Vuelta a Ceuta</h3>
+          <div class="dest-meta">
+            <span>📏 10–12 km</span>
+            <span>·</span>
+            <span>Avanzado</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TARIFAS ============ -->
+<section class="pricing" id="tarifas">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Tarifas 2026</span>
+      <h2 class="section-title">Precios <em>claros</em>, sin sorpresas.</h2>
+      <p class="section-sub">Tarifas por hora, por ruta o por bono — paga al llegar y elige tu modalidad. Temporada alta jun–sep.</p>
+    </div>
+
+    <div class="price-tabs">
+      <!-- Alquiler libre -->
+      <div class="price-card">
+        <div class="price-card-head">
+          <div class="price-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 17c4-2 6 2 10 0s6-2 10 0"/><path d="M3 13l2-7h14l2 7"/></svg>
+          </div>
+          <div>
+            <h3>Alquiler libre</h3>
+            <div class="price-card-sub">Por tu cuenta · 1h</div>
+          </div>
+        </div>
+        <div class="price-row">
+          <span class="name">Kayak Individual</span>
+          <span class="price">10€<span class="lo">/8€</span></span>
+        </div>
+        <div class="price-row">
+          <span class="name">Kayak Infantil</span>
+          <span class="price">8€<span class="lo">/5€</span></span>
+        </div>
+        <div class="price-row">
+          <span class="name">Kayak Doble</span>
+          <span class="price">15€<span class="lo">/12€</span></span>
+        </div>
+        <div class="price-row">
+          <span class="name">Paddel SUP</span>
+          <span class="price">10€<span class="lo">/8€</span></span>
+        </div>
+        <div class="price-row">
+          <span class="name">SUP XXL <em>(6–8 pers.)</em></span>
+          <span class="price">60€<span class="lo">/50€</span></span>
+        </div>
+      </div>
+
+      <!-- FEATURED Bono -->
+      <div class="price-card featured">
+        <div class="price-card-head">
+          <div class="price-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2l2.4 7.4H22l-6.2 4.5L18.2 22 12 17.4 5.8 22l2.4-8.1L2 9.4h7.6L12 2z"/></svg>
+          </div>
+          <div>
+            <h3>Bono 5 salidas</h3>
+            <div class="price-card-sub">El más vendido</div>
+          </div>
+        </div>
+        <div style="text-align: center; padding: 24px 0 16px;">
+          <div style="font-family: 'DM Mono', monospace; font-size: 12px; opacity: 0.7; margin-bottom: 8px;">Solo 7€/salida</div>
+          <div style="font-size: 64px; font-weight: 800; line-height: 1; letter-spacing: -0.04em; color: white;">35€</div>
+          <div style="font-size: 13px; opacity: 0.7; margin-top: 8px;">Kayak individual o Paddel SUP</div>
+        </div>
+        <div class="price-row">
+          <span class="name">✓ 5 sesiones a tu ritmo</span>
+        </div>
+        <div class="price-row">
+          <span class="name">✓ Válido toda la temporada</span>
+        </div>
+        <div class="price-row">
+          <span class="name">✓ Sin reserva previa</span>
+        </div>
+        <a class="btn btn-primary" href="https://wa.me/34676278086" style="width: 100%; margin-top: 18px;">Quiero el bono</a>
+      </div>
+
+      <!-- Rutas guiadas + Iniciación -->
+      <div class="price-card">
+        <div class="price-card-head">
+          <div class="price-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21V9l-6 3v9l6-3z"/><path d="M9 9l6 3 6-3v9l-6 3-6-3"/><path d="M9 9l6-6 6 6"/></svg>
+          </div>
+          <div>
+            <h3>Rutas guiadas</h3>
+            <div class="price-card-sub">Grupos 3+ personas</div>
+          </div>
+        </div>
+        <div class="price-row">
+          <span class="name">Kayak Individual</span>
+          <span class="price">10€</span>
+        </div>
+        <div class="price-row">
+          <span class="name">Kayak Doble</span>
+          <span class="price">15€</span>
+        </div>
+        <div class="price-row">
+          <span class="name">Paddel SUP</span>
+          <span class="price">10€</span>
+        </div>
+        <div class="price-row">
+          <span class="name">Iniciación K1 / SUP</span>
+          <span class="price">60€</span>
+        </div>
+        <div class="price-row">
+          <span class="name">Iniciación Surfski</span>
+          <span class="price">80€</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROUTES detail ============ -->
+<section class="routes">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Otras experiencias</span>
+      <h2 class="section-title">¿Buscas algo distinto?</h2>
+      <p class="section-sub">Para grupos, familias, atletas o curiosos — Ceuta tiene una ruta para cada palista.</p>
+    </div>
+
+    <div class="routes-grid">
+      <div class="route-card">
+        <div class="route-img r1"></div>
+        <div class="route-body">
+          <h4>Piscinas naturales</h4>
+          <p>Aguas cristalinas y calas escondidas accesibles solo desde el mar.</p>
+          <div class="route-meta"><span>1h 30</span><span>· Familias</span></div>
+        </div>
+      </div>
+      <div class="route-card">
+        <div class="route-img r2"></div>
+        <div class="route-body">
+          <h4>Atardecer en el Estrecho</h4>
+          <p>Salida al caer el sol con vistas a Marruecos y el Peñón.</p>
+          <div class="route-meta"><span>2h</span><span>· Todos</span></div>
+        </div>
+      </div>
+      <div class="route-card">
+        <div class="route-img r3"></div>
+        <div class="route-body">
+          <h4>Kayak nocturno</h4>
+          <p>Bajo las estrellas, con luces a bordo y la ciudad iluminada.</p>
+          <div class="route-meta"><span>1h 30</span><span>· Mayores 12</span></div>
+        </div>
+      </div>
+      <div class="route-card">
+        <div class="route-img r4"></div>
+        <div class="route-body">
+          <h4>Downwind Estrecho</h4>
+          <p>Para palistas con experiencia. Levante y olas reconocidas mundialmente.</p>
+          <div class="route-meta"><span>3h+</span><span>· Avanzado</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIOS ============ -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Lo que dicen palistas como tú</span>
+      <h2 class="section-title">Más de mil <em>aventuras</em> compartidas.</h2>
+    </div>
+
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="test-rating">★★★★★</div>
+        <p>Una experiencia única. Cruzar el foso de las Murallas Reales en kayak es algo que solo se puede hacer en Ceuta. El monitor sabía un montón de historia y el material en perfecto estado.</p>
+        <div class="test-author">
+          <div class="test-avatar a1">MR</div>
+          <div>
+            <div class="name">María Reyes</div>
+            <div class="role">Visitante · Marzo 2026</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="test-card">
+        <div class="test-rating">★★★★★</div>
+        <p>Llevo un año con la cuota de socio y ha sido la mejor inversión. Salgo cuando quiero, el equipo está siempre listo, y los compañeros del club son una pasada. Si vives en Ceuta, no lo pienses.</p>
+        <div class="test-author">
+          <div class="test-avatar a2">DG</div>
+          <div>
+            <div class="name">David García</div>
+            <div class="role">Socio · Ceuta</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAMP CTA ============ -->
+<section class="camp-cta" id="campamento">
+  <div class="container">
+    <div class="camp-grid">
+      <div class="camp-text">
+        <span class="eyebrow">Verano 2026</span>
+        <h2>Campamento infantil en el mar.</h2>
+        <p>Mañanas de 9:00 a 14:00 en Playa de la Ribera. Niños de 6 a 14 años aprenden a moverse con confianza por el agua mientras se lo pasan en grande.</p>
+
+        <div class="camp-meta">
+          <div class="item">
+            <div class="k">Edad</div>
+            <div class="v">6 – 14 años</div>
+          </div>
+          <div class="item">
+            <div class="k">Desde</div>
+            <div class="v">50€ / semana</div>
+          </div>
+          <div class="item">
+            <div class="k">Plazas</div>
+            <div class="v">Limitadas</div>
+          </div>
+        </div>
+
+        <div class="camp-tags">
+          <span>🛶 Kayak</span>
+          <span>🏄 Paddel SUP</span>
+          <span>🎯 Gymkana</span>
+          <span>🪨 Acuaroca</span>
+          <span>🎿 Ski acuático</span>
+        </div>
+
+        <a class="btn btn-primary" href="https://wa.me/34676278086?text=Hola%2C%20info%20del%20campamento">
+          Pedir info por WhatsApp
+        </a>
+      </div>
+      <div class="camp-visual"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final" id="contacto">
+  <div class="container">
+    <span class="eyebrow" style="color: var(--turquoise-light);">Reservas</span>
+    <h2>Nos vemos <em>en el agua</em>.</h2>
+    <p>Reserva por WhatsApp en menos de un minuto. Sin formularios, sin complicaciones — escríbenos y nos vemos en la playa.</p>
+    <a class="btn btn-wa btn-big" href="https://wa.me/34676278086">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.607z"/></svg>
+      (+34) 676 27 80 86
+    </a>
+    <div class="final-meta">
+      <span>Abierto 365 días</span>
+      <span class="dot">·</span>
+      <span>Playa de la Ribera, Ceuta</span>
+      <span class="dot">·</span>
+      <span>Respuesta en minutos</span>
+    </div>
+  </div>
+  <div class="final-waves">
+    <svg viewBox="0 0 2400 80" preserveAspectRatio="none">
+      <path d="M0 40 Q 300 10 600 40 T 1200 40 T 1800 40 T 2400 40 L 2400 80 L 0 80 Z" fill="rgba(202,240,248,0.4)"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">
+        <span class="logo-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 17 C 6 15, 8 19, 12 17 S 18 15, 22 17"/>
+            <path d="M5 12 L 12 4 L 19 12 L 12 14 Z" fill="currentColor" opacity="0.4"/>
+            <path d="M12 4 L 12 14"/>
+          </svg>
+        </span>
+        Ceuta Kayak
+      </div>
+      <p class="footer-tagline">Descubre Ceuta a través de su litoral. Kayak, paddel SUP y rutas guiadas en Playa de la Ribera, los 365 días del año.</p>
+      <div class="footer-socials">
+        <a href="#" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+        </a>
+        <a href="#" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 10-11.6 9.9V15h-2.5v-3h2.5V9.8c0-2.5 1.5-3.8 3.7-3.8 1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 3h-2.3v6.9A10 10 0 0022 12z"/></svg>
+        </a>
+        <a href="https://wa.me/34676278086" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.607z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Rutas</h4>
+      <ul>
+        <li><a href="#">Murallas Reales</a></li>
+        <li><a href="#">Atardecer Estrecho</a></li>
+        <li><a href="#">Vuelta a Ceuta</a></li>
+        <li><a href="#">Piscinas naturales</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Centro</h4>
+      <ul>
+        <li><a href="#">Sobre nosotros</a></li>
+        <li><a href="#">Material PRO</a></li>
+        <li><a href="#">Hazte socio</a></li>
+        <li><a href="#">Campamento</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="https://wa.me/34676278086">(+34) 676 27 80 86</a></li>
+        <li>Playa de la Ribera</li>
+        <li>Ceuta, España</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Ceuta Kayak · Centro Oficial Nelo España</span>
+    <span>Hecho con 🌊 en el Estrecho</span>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/34676278086" aria-label="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.607z"/></svg>
+</a>
+
+<script>
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Booking tab demo
+  document.querySelectorAll('.booking-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.booking-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
